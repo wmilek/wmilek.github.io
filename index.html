@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wojciech Milek's projects</title>
+<meta name="description" content="Projects by Wojciech Milek: BaltaDB, an embedded database for Zephyr RTOS, applications built on it, and tools for measurement and cryptography.">
+<meta property="og:title" content="Wojciech Milek's projects">
+<meta property="og:description" content="BaltaDB, an embedded database for Zephyr RTOS, applications built on it, and tools for measurement and cryptography.">
+<meta property="og:url" content="https://wmilek.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="name" href="/">Wojciech Milek</a>
+    <a href="#baltadb">BaltaDB</a>
+    <a href="#built">Built on it</a>
+    <a href="#tools">Tools</a>
+    <a href="https://github.com/wmilek">GitHub</a>
+  </nav>
+  <h1>Storage for microcontrollers, and tools for the workbench</h1>
+  <p>My main project is BaltaDB, an embedded database for Zephyr RTOS. This page lists it, the applications built on it, and my smaller tools.</p>
+  <!-- BaltaDB armadillo, from the baltadb repository: doc/_static/logo/armadillo.svg -->
+  <svg class="dillo" viewBox="4 60 192 76" role="img" aria-label="The BaltaDB armadillo">
+    <defs>
+      <mask id="body" maskUnits="userSpaceOnUse" x="0" y="40" width="200" height="120"><rect y="40" width="200" height="120" fill="#fff"/><path d="M72 60h4v60h-4zM86 60h4v60h-4zM100 60h4v60h-4zM114 60h4v60h-4zM128 60h4v60h-4z"/><path d="M154 94 157 74 166 91ZM148 90Q176 88 192 118 170 124 148 120Z" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+      <mask id="ear" maskUnits="userSpaceOnUse" x="0" y="40" width="200" height="120"><rect y="40" width="200" height="120" fill="#fff"/><path d="M148 90Q176 88 192 118 170 124 148 120Z" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+      <mask id="head" maskUnits="userSpaceOnUse" x="0" y="40" width="200" height="120"><rect y="40" width="200" height="120" fill="#fff"/><circle cx="170" cy="103" r="3.5"/></mask>
+    </defs>
+    <g mask="url(#body)"><path d="M44 102Q24 112 8 132L13 135Q30 124 46 116Z"/><rect x="52" y="110" width="16" height="27"/><rect x="134" y="110" width="16" height="27"/><path d="M38 120A62 56 0 0 1 162 120Z"/></g>
+    <path d="M154 94 157 74 166 91Z" mask="url(#ear)"/><path d="M148 90Q176 88 192 118 170 124 148 120Z" mask="url(#head)"/>
+  </svg>
+</header>
+
+<main>
+<section class="band ink split" id="baltadb">
+  <div>
+    <h2>BaltaDB</h2>
+    <p class="lead">A complete database system scaled down to run on a microcontroller.</p>
+    <p>You describe data as persistent objects and structures, the way you would model it in RAM: a hash map of records, a log of events. BaltaDB keeps them in NOR flash. If power fails during a change, you find the old version or the new one, never a mix.</p>
+    <p>It is in active development: tested in simulation, built and measured on nRF5340 and nRF52840 boards. It has not shipped in a product yet, and the on-flash format can still change.</p>
+    <p class="links"><a class="main" href="https://wmilek.github.io/baltadb/">Documentation</a><a href="https://github.com/wmilek/baltadb">Source code</a><a href="https://wmilek.github.io/baltadb/doxygen/">API reference</a></p>
+  </div>
+  <div>
+    <h3 id="layers">How it is layered</h3>
+    <ol class="stack" aria-labelledby="layers">
+      <li><b>Your interface</b><span>Keys, records and files: kvdb, blobfs, or your own</span></li>
+      <li><b>Data structures</b><span>kvhash, a hash map; logring, a bounded log</span></li>
+      <li><b>Root registry</b><span>Where each application's data starts</span></li>
+      <li><b>Object store</b><span>A permanent 64-bit id for each object; atomic changes</span></li>
+      <li><b>Flash</b><span>A wear-leveled UBI volume or a raw partition</span></li>
+    </ol>
+    <p class="note">The UBI layer is <a href="https://github.com/kamil-kielbasa/zephyr-ubi">zephyr-ubi</a> by Kamil Kielbasa.</p>
+  </div>
+</section>
+
+<section class="band" id="built">
+  <h2>Built on BaltaDB</h2>
+  <article class="split feature">
+    <a class="shot" href="https://wmilek.github.io/balta_u_pos_system/"><img src="assets/balta-upos-sale.png" width="836" height="672" alt="The Balta µPOS sale screen in a serial terminal: a receipt with three products and a payment window asking for 23.66 PLN"></a>
+    <div>
+      <h3>Balta µPOS</h3>
+      <p class="lead">A point of sale that runs on a microcontroller.</p>
+      <p>Products, EU VAT, operators, receipts and daily closings on an nRF5340 board, with no Linux, file system or SQL engine under it. A power cut at any moment loses no stored receipt.</p>
+      <dl>
+        <div><dt>Firmware</dt><dd>178 KB</dd></div>
+        <div><dt>Flash storage</dt><dd>8 MiB</dd></div>
+        <div><dt>Product limit</dt><dd>9999</dd></div>
+      </dl>
+      <p class="note">A demonstration project, not a fiscal device.</p>
+      <p class="links"><a class="main" href="https://wmilek.github.io/balta_u_pos_system/">Documentation and demo</a><a href="https://github.com/wmilek/balta_u_pos_system">Source code</a></p>
+    </div>
+  </article>
+
+  <div class="list">
+    <!-- To add a project, copy one <article> in this list. -->
+    <article>
+      <h3><a href="https://github.com/wmilek/baltadb/tree/main/app_cbor_persondb">Person database</a></h3>
+      <p>An access-control store sized for 8,000 people and their credentials. A worked example of good practice, each with the failure it prevents.</p>
+    </article>
+    <article>
+      <h3><a href="https://wmilek.github.io/baltadb/tools/app_diag.html">Diagnostics firmware</a></h3>
+      <p>Looks inside a store from a shell on the device: its objects, structures and installed applications. Also opens a flash dump on a PC.</p>
+    </article>
+    <article>
+      <h3><a href="https://github.com/wmilek/baltadb/tree/main/samples/kvhash">Hash map sample</a></h3>
+      <p>The smallest complete program for one API: create, get, set and delete in a persistent map. Runs without hardware.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="tools">
+  <h2>Tools and experiments</h2>
+  <div class="list">
+    <!-- To add a project, copy one <article> in this list. -->
+    <article>
+      <p class="area">Power measurement</p>
+      <h3><a href="https://github.com/wmilek/keysight_to_jls">keysight_to_jls</a></h3>
+      <p>Converts data logs from Keysight N6705 and N6700X power analyzers into Joulescope files, with voltage, current and power.</p>
+      <p class="note">Python command line, MIT license</p>
+    </article>
+    <article>
+      <p class="area">Networks</p>
+      <h3><a href="https://github.com/wmilek/yaconnectivitytest">yaconnectivitytest</a></h3>
+      <p>Measures DNS and HTTP connection times across about 330 popular addresses in parallel, to show how a network really behaves.</p>
+      <p class="note">Python command line and a browser page</p>
+    </article>
+    <article>
+      <p class="area">Cryptography</p>
+      <h3><a href="https://github.com/wmilek/wm-aes-white-crypto">White-box AES-128</a></h3>
+      <p>Generates C code with the key dissolved into lookup tables, and includes the attack that shows why the plain version needs hardening.</p>
+      <p class="note">Python generator, C output</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <p>Wojciech Milek</p>
+  <p><a href="https://github.com/wmilek?tab=repositories">All public repositories on GitHub</a></p>
+</footer>
+</body>
+</html>
